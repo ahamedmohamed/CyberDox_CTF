@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection </title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #ac9191;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #c8e9c8;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(171, 158, 158, 0.95);
+            border: 2px solid #d2e9d2;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(197, 213, 197, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #001100 0%, #003300 100%);
+            color: #d4e0d4;
+            text-align: center;
+            padding: 25px;
+            border-bottom: 5px solid #bbd3bb;
+        }
+        
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px #bed8be;
+        }
+        
+        .header p.subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .learning-objectives {
+            background: rgba(0, 255, 0, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #93b693;
+            margin-top: 15px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        
+        .learning-objectives ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        .learning-objectives li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .learning-objectives li:before {
+            content: "✓";
+            position: absolute;
+            left: -20px;
+            color: #aec5ae;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            min-height: 500px;
+            background: #000000;
+        }
+        
+        .login-form, .result {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            color: #a2baa2;
+        }
+        
+        .login-form {
+            border-right: 2px dashed #8a938a;
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+            color: #cef3ce;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #daeada;
+            padding-bottom: 10px;
+            text-shadow: 0 0 5px #d4e7d4;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #c9dfc9;
+            font-size: 1.1rem;
+        }
+        
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #b2d2b2;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #000000;
+            color: #d5ecd5;
+        }
+        
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #91aa91;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 255, 0, 0.3);
+            background: #001100;
+        }
+        
+        input[type="text"]::placeholder, input[type="password"]::placeholder {
+            color: #006600;
+        }
+        
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #003300 0%, #00ff00 100%);
+            color: #000000;
+            border: 2px solid #a2b3a2;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 255, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 255, 0, 0.5);
+            background: #91b991;
+            text-shadow: 0 0 5px #000000;
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .hint {
+            background: rgba(0, 255, 0, 0.1);
+            border-left: 5px solid #f5fff5;
+            border: 1px solid #00ff00;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        
+        .hint h3 {
+            margin-bottom: 15px;
+            color: #00ff00;
+            font-size: 1.3rem;
+        }
+        
+        .hint-content {
+            display: none;
+            background: rgba(0, 255, 0, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #006600;
+            margin-top: 15px;
+        }
+        
+        .hint-toggle {
+            color: #b6c1b6;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+            cursor: pointer;
+            background: rgba(0, 255, 0, 0.2);
+            padding: 8px 15px;
+            border: 1px solid #ccf1cc;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .hint-toggle:hover {
+            background: rgba(0, 255, 0, 0.3);
+            box-shadow: 0 0 5px #c1d8c1;
+        }
+        
+        code {
+            background: #003300;
+            color: #9aa99a;
+            padding: 3px 8px;
+            border: 1px solid #a9c2a9;
+            border-radius: 4px;
+            font-family: monospace;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .sql-code {
+            background: #000000;
+            color: #a8c7a8;
+            padding: 20px;
+            border: 2px solid #a5baa5;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+        
+        .vulnerable {
+            color: #ff0000;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .success {
+            color: #8e998e;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .result-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #9cad9c;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background: rgba(0, 255, 0, 0.1);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            border: 1px solid #bcc5bc;
+            margin-right: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-bottom: 5px;
+            color: #c0cbc0;
+        }
+        
+        .tab.active {
+            background: #c1ccc1;
+            color: #000000;
+        }
+        
+        .tab:hover:not(.active) {
+            background: rgba(0, 255, 0, 0.2);
+            box-shadow: 0 0 5px #b9c4b9;
+        }
+        
+        .code-block {
+            background: #000000;
+            color: #c6dac6;
+            padding: 20px;
+            border: 2px solid #a5b0a5;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: monospace;
+            line-height: 1.5;
+        }
+        
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border: 2px solid #94a794;
+        }
+        
+        .user-table th, .user-table td {
+            border: 1px solid #d2edd2;
+            padding: 12px;
+            text-align: left;
+            background: #000000;
+            color: #e2ede2;
+        }
+        
+        .user-table th {
+            background: #cbe2cb;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        .user-table tr:nth-child(even) {
+            background: rgba(0, 255, 0, 0.1);
+        }
+        
+        .user-table tr:hover {
+            background: rgba(0, 255, 0, 0.2);
+        }
+        
+        .response {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px solid #b3c5b3;
+        }
+        
+        .flag {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #a5c2a5;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 8px;
+            border: 2px dashed #d9e6d9;
+            text-shadow: 0 0 10px #cedcce;
+        }
+        
+        .injection-explanation {
+            background: rgba(255, 255, 0, 0.1);
+            border-left: 5px solid #e6e6d9;
+            border: 1px solid #e2e2da;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            color: #a0a095;
+        }
+        
+        .injection-explanation h4 {
+            color: #c6c6b9;
+            margin-bottom: 10px;
+        }
+        
+        .prevention-card {
+            background: rgba(0, 255, 0, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 255, 0, 0.1);
+            border: 1px solid #d0d9d0;
+        }
+        
+        .prevention-card h4 {
+            color: #cfdccf;
+            margin-bottom: 10px;
+        }
+        
+        .reset-btn {
+            background: linear-gradient(90deg, #330000 0%, #ff0000 100%);
+            color: #ffffff;
+            border: 2px solid #ff0000;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .reset-btn:hover {
+            background: #ff0000;
+            box-shadow: 0 0 10px #ff0000;
+            transform: translateY(-1px);
+        }
+        
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #91a191;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b2b9b2;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .login-form {
+                border-right: none;
+                border-bottom: 2px dashed #9fa59f;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                margin-bottom: 5px;
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CYBERDOX CTF: SQL Injection Challenge</h1>
+            <div class="learning-objectives">
+                <p><strong>Learning Objectives:</strong></p>
+                <ul>
+                    <li>Understand how SQL injection attacks work</li>
+                    <li>Identify vulnerable code patterns</li>
+                    <li>Learn prevention techniques</li>
+                    <li>Practice ethical hacking in a safe environment</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="login-form">
+                <h2>User Login</h2>
+                <p>Enter your credentials:</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" placeholder="Enter username" required value="admin">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    
+                    <button type="submit">Submit</button>
+                    <button type="button" class="reset-btn" id="resetBtn">Cancel</button>
+                </form>
+                
+                <div class="hint">
+                    <h3>Need a Hint?</h3>
+                    <p>Try entering: <code>admin' OR '1'='1</code> as the username and anything as the password</p>
+                    <a class="hint-toggle" id="hintToggle">Show More Examples</a>
+                    <div class="hint-content" id="hintContent">
+                        <p>Other SQL injection examples:</p>
+                        <ul>
+                            <li><code>' OR 1=1 --</code> (with empty password)</li>
+                            <li><code>admin' --</code> (with empty password)</li>
+                            <li><code>' UNION SELECT username, password FROM users --</code></li>
+                            <li><code>' OR 'a'='a</code></li>
+                            <li><code>'; DROP TABLE users; --</code> (would be dangerous in a real system)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result">
+                <h2>Login Result</h2>
+                <p>Submit the form to see the simulated SQL injection result</p>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="result">Result</div>
+                    <div class="tab" data-tab="sql">SQL Query</div>
+                    <div class="tab" data-tab="backend">Backend Code</div>
+                    <div class="tab" data-tab="prevention">Prevention</div>
+                </div>
+                
+                <div class="result-content" id="resultTab">
+                    <p>No submission yet. Try entering credentials and clicking Submit.</p>
+                </div>
+                
+                <div class="result-content" id="sqlTab">
+                    <p>The simulated SQL query would look like:</p>
+                    <div class="sql-code" id="sqlQuery">
+                        SELECT * FROM users WHERE username = '[username]' AND password = '[password]'
+                    </div>
+                </div>
+                
+                <div class="result-content" id="backendTab">
+                    <h3>Simulated Backend Code (Node.js)</h3>
+                    <div class="code-block">
+// VULNERABLE CODE - DO NOT USE IN PRODUCTION<br>
+app.post('/login', (req, res) => {<br>
+&nbsp;&nbsp;const username = req.body.username;<br>
+&nbsp;&nbsp;const password = req.body.password;<br>
+<br>
+&nbsp;&nbsp;// UNSAFE: Directly concatenating user input into SQL query<br>
+&nbsp;&nbsp;const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;<br>
+<br>
+&nbsp;&nbsp;db.query(query, (err, results) => {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (err) throw err;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (results.length > 0) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Login successful<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.send('Welcome ' + results[0].username);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Login failed<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.status(401).send('Invalid credentials');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;});<br>
+});
+                    </div>
+                    
+                    <h3>Secure Alternative (Using Parameterized Queries)</h3>
+                    <div class="code-block">
+// SECURE CODE - USE THIS APPROACH<br>
+app.post('/login', (req, res) => {<br>
+&nbsp;&nbsp;const username = req.body.username;<br>
+&nbsp;&nbsp;const password = req.body.password;<br>
+<br>
+&nbsp;&nbsp;// SAFE: Using parameterized queries<br>
+&nbsp;&nbsp;const query = 'SELECT * FROM users WHERE username = ? AND password = ?';<br>
+<br>
+&nbsp;&nbsp;db.query(query, [username, password], (err, results) => {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (err) throw err;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if (results.length > 0) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Login successful<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.send('Welcome ' + results[0].username);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Login failed<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.status(401).send('Invalid credentials');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;});<br>
+});
+                    </div>
+                </div>
+                
+                <div class="result-content" id="preventionTab">
+                    <h3>How to Prevent SQL Injection</h3>
+                    
+                    <div class="prevention-card">
+                        <h4>Use Prepared Statements</h4>
+                        <p>Parameterized queries ensure that user input is treated as data, not executable code.</p>
+                    </div>
+                    
+                    <div class="prevention-card">
+                        <h4>Input Validation</h4>
+                        <p>Validate all user inputs against a whitelist of acceptable values.</p>
+                    </div>
+                    
+                    <div class="prevention-card">
+                        <h4>Principle of Least Privilege</h4>
+                        <p>Database users should have the minimum permissions needed.</p>
+                    </div>
+                    
+                    <div class="prevention-card">
+                        <h4>Stored Procedures</h4>
+                        <p>Use stored procedures with validation to encapsulate database operations.</p>
+                    </div>
+                    
+                    <div class="prevention-card">
+                        <h4>ORM Frameworks</h4>
+                        <p>Use Object-Relational Mapping tools that automatically handle parameterization.</p>
+                    </div>
+                    
+                    <div class="prevention-card">
+                        <h4>Regular Updates</h4>
+                        <p>Keep database systems and application frameworks updated.</p>
+                    </div>
+                    
+                    <div class="prevention-card">
+                        <h4>Web Application Firewalls</h4>
+                        <p>Implement WAFs to detect and block injection attempts.</p>
+                    </div>
+                    
+                    <div class="prevention-card">
+                        <h4>Error Handling</h4>
+                        <p>Don't expose database errors to users; use custom error messages.</p>
+                    </div>
+                    
+                    <h3>Simulated Users Table</h3>
+                    <table class="user-table">
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th>Email</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>admin</td>
+                            <td>admin45</td>
+                            <td>admin45@gmail.com</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>james</td>
+                            <td>password</td>
+                            <td>james@gmail.com</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>steve</td>
+                            <td>password123</td>
+                            <td>steve@gmail.com</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>micheal</td>
+                            <td>micheal123</td>
+                            <td>micheal@gmail.com</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            const resetBtn = document.getElementById('resetBtn');
+            const hintToggle = document.getElementById('hintToggle');
+            const hintContent = document.getElementById('hintContent');
+            const resultTab = document.getElementById('resultTab');
+            const sqlTab = document.getElementById('sqlTab');
+            const backendTab = document.getElementById('backendTab');
+            const preventionTab = document.getElementById('preventionTab');
+            const tabs = document.querySelectorAll('.tab');
+            const sqlQuery = document.getElementById('sqlQuery');
+            
+            // Toggle hint content
+            hintToggle.addEventListener('click', function() {
+                if (hintContent.style.display === 'block') {
+                    hintContent.style.display = 'none';
+                    hintToggle.textContent = 'Show More Examples';
+                } else {
+                    hintContent.style.display = 'block';
+                    hintToggle.textContent = 'Hide Examples';
+                }
+            });
+            
+            // Reset form
+            resetBtn.addEventListener('click', function() {
+                document.getElementById('username').value = 'admin';
+                document.getElementById('password').value = '';
+                resultTab.innerHTML = '<p>No submission yet. Try entering credentials and clicking Submit.</p>';
+                sqlQuery.textContent = "SELECT * FROM users WHERE username = '[username]' AND password = '[password]'";
+            });
+            
+            // Tab switching
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const tabName = this.getAttribute('data-tab');
+                    document.querySelectorAll('.result-content').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    
+                    document.getElementById(tabName + 'Tab').style.display = 'block';
+                });
+            });
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Show result tab
+                tabs.forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="result"]').classList.add('active');
+                document.querySelectorAll('.result-content').forEach(content => {
+                    content.style.display = 'none';
+                });
+                resultTab.style.display = 'block';
+                
+                // Simulate SQL injection
+                let query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;
+                sqlQuery.textContent = query;
+                
+                // Check if the input contains SQL injection patterns
+                const injectionPatterns = [
+                    {pattern: /OR '1'='1/i, explanation: "The condition '1'='1' is always true, bypassing authentication"},
+                    {pattern: /OR 1=1/i, explanation: "The condition 1=1 is always true, bypassing authentication"},
+                    {pattern: /' OR '/i, explanation: "The OR operator allows bypassing the original condition"},
+                    {pattern: /--/, explanation: "The double hyphen comments out the rest of the query"},
+                    {pattern: /UNION SELECT/i, explanation: "UNION allows combining results from multiple queries"},
+                    {pattern: /';? SELECT/i, explanation: "Terminating the original query and adding a new one"}
+                ];
+                
+                let detectedInjection = null;
+                let isInjection = injectionPatterns.some(injection => {
+                    if (injection.pattern.test(username) || injection.pattern.test(password)) {
+                        detectedInjection = injection;
+                        return true;
+                    }
+                    return false;
+                });
+                
+                // Simulate database
+                const users = [
+                    {id: 1, username: 'admin45', password: 'admin45', email: 'admin45@gmail.com'},
+                    {id: 2, username: 'james', password: 'password', email: 'james@gamil.com'},
+                    {id: 3, username: 'steve', password: 'password123', email: 'steve@gmail.com'},
+                     {id: 4, username: 'micheal', password: 'michael123', email: 'micheal@gmail.com'}
+                ];
+                
+                if (isInjection) {
+                    resultTab.innerHTML = `
+                        <div class="response">
+                            <p class="vulnerable">SQL Injection Detected!</p>
+                            <p>Your input: <strong>${escapeHtml(username)}</strong> / <strong>${escapeHtml(password)}</strong></p>
+                            <p>The application is vulnerable to SQL injection attacks.</p>
+                        </div>
+                        <div class="injection-explanation">
+                            <h4>How This Injection Works:</h4>
+                            <p>${detectedInjection.explanation}</p>
+                        </div>
+                        <p class="success">Simulated login successful (bypassed authentication)</p>
+                        <p>The malicious input altered the SQL query to bypass authentication.</p>
+                        <div class="flag">CTF Flag: SQLi_ByP4ss_Succ3ss</div>
+                        <h3>All Users from Database:</h3>
+                        <table class="user-table">
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Password</th>
+                                <th>Email</th>
+                            </tr>
+                            ${users.map(user => `
+                                <tr>
+                                    <td>${user.id}</td>
+                                    <td>${user.username}</td>
+                                    <td>${user.password}</td>
+                                    <td>${user.email}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                    `;
+                } else if (username === 'admin45' && password === 'admin45') {
+                    resultTab.innerHTML = `
+                        <div class="response">
+                            <p class="success">Login successful!</p>
+                            <p>Valid credentials provided.</p>
+                        </div>
+                        <p>Welcome back, admin45!</p>
+                    `;
+                } else if (username === 'james' && password === 'password') {
+                    resultTab.innerHTML = `
+                        <div class="response">
+                            <p class="success">Login successful!</p>
+                            <p>Valid credentials provided.</p>
+                        </div>
+                        <p>Welcome back, james!</p>
+                    `;
+                } else if (username === 'steve' && password === 'password123') {
+                    resultTab.innerHTML = `
+                        <div class="response">
+                            <p class="success">Login successful!</p>
+                            <p>Valid credentials provided.</p>
+                        </div>
+                        <p>Welcome back, steve!</p>
+                    `;
+                } else {
+                    resultTab.innerHTML = `
+                        <div class="response">
+                            <p class="vulnerable">Login failed!</p>
+                            <p>Invalid credentials provided.</p>
+                        </div>
+                        <p>Try using SQL injection to bypass authentication.</p>
+                        <p>Hint: Use <code>admin' OR '1'='1</code> as the username and anything as the password</p>
+                    `;
+                }
+            });
+            
+            // Helper function to escape HTML
+            function escapeHtml(unsafe) {
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+        });
+    </script>
+</body>
+</html>

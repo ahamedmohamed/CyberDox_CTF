@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Path Traversal Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #3e61ba 0%, #446ebd 50%, #5a646e 100%);
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Matrix-like background animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+            z-index: -2;
+        }
+
+        /* Animated grid background */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem 0 3rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #878e8b;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8fa39a, transparent);
+            box-shadow: 0 0 10px #848f8a;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            color: #bad7ca;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            margin-bottom: 0.5rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 255, 136, 0.8); }
+            to { text-shadow: 0 0 30px rgba(0, 255, 136, 1), 0 0 40px rgba(0, 255, 136, 0.8); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .welcome-section {
+            background: rgba(13, 25, 43, 0.8);
+            border: 1px solid #e0eae5;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .welcome-title {
+            font-size: 2rem;
+            color: #cdded6;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .terminal {
+            background: #000;
+            border: 1px solid #cfd0cf;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .terminal-text {
+            color: #bcc6c1;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .challenge-section {
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #4da6ff;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px rgba(77, 166, 255, 0.5);
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .challenge-card {
+            background: rgba(13, 25, 43, 0.9);
+            border: 1px solid #b1c1ba;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .challenge-card:hover::before {
+            left: 100%;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+            border-color: #4da6ff;
+        }
+
+        .challenge-title {
+            font-size: 1.5rem;
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .challenge-description {
+            color: #cccccc;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .lab-details {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ff6b6b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .lab-title {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-btn {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .challenge-btn:hover::before {
+            left: 100%;
+        }
+
+        .challenge-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        .challenge-interface {
+            display: none;
+            background: rgba(13, 25, 43, 0.95);
+            border: 2px solid #adc2b8;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff88;
+            border-radius: 5px;
+            color: #00ff88;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+
+        .url-input:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4da6ff, #0066cc);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(77, 166, 255, 0.4);
+        }
+
+        .result-area {
+            background: #000;
+            border: 2px solid #00ff88;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-top: 1rem;
+            min-height: 200px;
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+
+        .hint {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid #b6b3a8;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #eae4d3;
+        }
+
+        .success {
+            background: rgba(40, 167, 69, 0.2);
+            border: 2px solid #96b09c;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #b0cdb7;
+            text-align: center;
+            animation: successPulse 1s ease-in-out;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .error {
+            background: rgba(220, 53, 69, 0.2);
+            border: 2px solid #ccc5c6;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #e8d8da;
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .container { padding: 1rem; }
+            .welcome-section { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">CYBERDOX CTF</h1>
+        <p class="subtitle">Test your hacking skills by capture the flag challenges</p>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2 class="welcome-title">Welcome, Bounty hunter!</h2>
+
+        <div class="challenge-section">
+            <h2 class="section-title">Available Challenge</h2>
+            
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <h3 class="challenge-title">Path Traversal</h3>
+                    <p class="challenge-description">
+                        Exploit local file inclusion vulnerabilities to access sensitive files on the server.
+                    </p>
+                    
+                    
+                    
+                    <button class="challenge-btn" onclick="startChallenge()">Enter</button>
+                </div>
+            </div>
+
+            <div class="challenge-interface" id="challengeInterface">
+                <h3 style="color: #b9c1bd; margin-bottom: 1rem;"> Path Traversal</h3>
+                
+                <div class="hint">
+                    <strong>Hint:</strong> The application loads images using a filename parameter.Use "../" to traverse up directories.
+                </div>
+
+                <div>
+                    <label style="color: #d9dad9; display: block; margin-bottom: 0.5rem;"> Image URL:</label>
+                    <input type="text" class="url-input" id="urlInput" 
+                           placeholder="image.jpg" 
+                           value="product1.jpg">
+                </div>
+
+                <div style="margin: 1rem 0;">
+                    <button class="submit-btn" onclick="loadImage()">Load Image</button>
+                    <button class="submit-btn" onclick="showHint()">Get Hint</button>
+                    <button class="submit-btn" onclick="resetChallenge()">Reset</button>
+                </div>
+
+                <div class="result-area" id="resultArea">Welcome to the Path Traversal Challenge!
+
+Try loading different files by modifying the filename parameter above.
+Your goal is to retrieve the contents of /etc/passwd file.
+
+Available test files:
+- product1.jpg
+- product2.jpg  
+- product3.jpg
+
+Current request: Loading product1.jpg...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let attempts = 0;
+        let hintsShown = 0;
+        let solved = false;
+
+        // Simulated file system
+        const fileSystem = {
+            'product1.jpg': 'Binary image data for Product 1...',
+            'product2.jpg': 'Binary image data for Product 2...',
+            'product3.jpg': 'Binary image data for Product 3...',
+            '../readme.txt': 'This is a readme file in the parent directory.',
+            '../../etc/passwd': `root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+list:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+FLAG{PATH_TRAVERSAL_MASTER_2024}`,
+            '../../../etc/shadow': 'Permission denied: Access restricted',
+            '../../../../etc/hosts': '127.0.0.1 localhost',
+            '../config.php': '[Configuration File]\nDatabase: localhost\nUsername: webapp\nDebug: enabled\nSecret_key: config_file_accessed_successfully'
+        };
+
+        function startChallenge() {
+            document.getElementById('challengeInterface').style.display = 'block';
+            document.getElementById('challengeInterface').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function loadImage() {
+            const input = document.getElementById('urlInput').value;
+            const resultArea = document.getElementById('resultArea');
+            attempts++;
+
+            let output = `Attempt #${attempts}: Loading "${input}"\n`;
+            output += `Request: GET /image?filename=${input}\n\n`;
+
+            // Check if it's a traversal attempt
+            if (input.includes('../')) {
+                output += `🚨 Path traversal detected in request!\n`;
+                output += `Normalized path: ${input}\n\n`;
+            }
+
+            // Simulate file loading
+            if (fileSystem[input]) {
+                const content = fileSystem[input];
+                output += `✅ File found! Content:\n`;
+                output += `${'='.repeat(50)}\n`;
+                output += content + '\n';
+                output += `${'='.repeat(50)}\n`;
+
+                // Check if they found the passwd file
+                if (input.includes('etc/passwd') && !solved) {
+                    solved = true;
+                    setTimeout(() => {
+                        resultArea.innerHTML += '\n\n🎉 CONGRATULATIONS! 🎉\n';
+                        resultArea.innerHTML += 'You successfully exploited the path traversal vulnerability!\n';
+                        resultArea.innerHTML += 'FLAG CAPTURED: PATH_TRAVERSAL_MASTER_2024\n';
+                        resultArea.innerHTML += '\nChallenge completed in ' + attempts + ' attempts!';
+                        
+                        // Add success styling
+                        const successDiv = document.createElement('div');
+                        successDiv.className = 'success';
+                        successDiv.innerHTML = '🏆 CTF Challenge Solved! 🏆';
+                        document.getElementById('challengeInterface').appendChild(successDiv);
+                    }, 1000);
+                }
+            } else {
+                output += `❌ File not found: "${input}"\n`;
+                output += `Error: The system cannot find the specified file.\n`;
+                
+                // Give hints based on attempts
+                if (attempts > 3 && !input.includes('../')) {
+                    output += `\n💡 Tip: Try using "../" to navigate to parent directories`;
+                }
+            }
+
+            resultArea.textContent = output;
+            resultArea.scrollTop = resultArea.scrollHeight;
+        }
+
+        function showHint() {
+            const hints = [
+                "Try using '../' to go up one directory level",
+                "The passwd file is typically located at '/etc/passwd'",
+                "You need to go up several directories to reach the root. Try '../../etc/passwd'",
+                "Path: ../../etc/passwd - This should get you to the system root"
+            ];
+
+            if (hintsShown < hints.length) {
+                alert('💡 Hint ' + (hintsShown + 1) + ': ' + hints[hintsShown]);
+                hintsShown++;
+            } else {
+                alert('🚫 No more hints available!');
+            }
+        }
+
+        function resetChallenge() {
+            document.getElementById('urlInput').value = 'product1.jpg';
+            document.getElementById('resultArea').textContent = 'Challenge reset! Try again to find the /etc/passwd file.';
+            attempts = 0;
+            hintsShown = 0;
+            solved = false;
+            
+            // Remove success message if it exists
+            const successDiv = document.querySelector('.success');
+            if (successDiv) {
+                successDiv.remove();
+            }
+        }
+
+        // Add blinking cursor animation
+        setInterval(() => {
+            const blink = document.querySelector('.blink');
+            if (blink) {
+                blink.style.opacity = blink.style.opacity === '0' ? '1' : '0';
+            }
+        }, 500);
+
+        // Initialize with first file load
+        setTimeout(() => {
+            if (!solved) {
+                loadImage();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
