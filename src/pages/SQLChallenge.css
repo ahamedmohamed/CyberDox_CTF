@@ -1,0 +1,404 @@
+* {
+    box-sizing: border-box;
+}
+
+.sql-page {
+    background: #ac9191;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #c8e9c8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.sql-page .container {
+    width: 100%;
+    max-width: 1200px;
+    background: rgba(171, 158, 158, 0.95);
+    border: 2px solid #d2e9d2;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(197, 213, 197, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.sql-page .header {
+    background: linear-gradient(90deg, #001100 0%, #003300 100%);
+    color: #d4e0d4;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 5px solid #bbd3bb;
+}
+
+.sql-page .header h1 {
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+    text-shadow: 0 0 10px #bed8be;
+}
+
+.sql-page .header p.subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.sql-page .learning-objectives {
+    background: rgba(0, 255, 0, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #93b693;
+    margin-top: 15px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.sql-page .learning-objectives ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+.sql-page .learning-objectives li {
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.sql-page .learning-objectives li:before {
+    content: "✓";
+    position: absolute;
+    left: -20px;
+    color: #aec5ae;
+}
+
+.sql-page .content {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 500px;
+    background: #000000;
+}
+
+.sql-page .login-form, .sql-page .result {
+    flex: 1;
+    min-width: 300px;
+    padding: 30px;
+    color: #a2baa2;
+}
+
+.sql-page .login-form {
+    border-right: 2px dashed #8a938a;
+}
+
+.sql-page h2 {
+    margin-bottom: 20px;
+    color: #cef3ce;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #daeada;
+    padding-bottom: 10px;
+    text-shadow: 0 0 5px #d4e7d4;
+}
+
+.sql-page .form-group {
+    margin-bottom: 25px;
+}
+
+.sql-page label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #c9dfc9;
+    font-size: 1.1rem;
+}
+
+.sql-page input[type="text"], .sql-page input[type="password"] {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #b2d2b2;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+    background: #000000;
+    color: #d5ecd5;
+}
+
+.sql-page input[type="text"]:focus, .sql-page input[type="password"]:focus {
+    border-color: #91aa91;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 255, 0, 0.3);
+    background: #001100;
+}
+
+.sql-page input[type="text"]::placeholder, .sql-page input[type="password"]::placeholder {
+    color: #006600;
+}
+
+.sql-page button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(90deg, #003300 0%, #00ff00 100%);
+    color: #000000;
+    border: 2px solid #a2b3a2;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 255, 0, 0.2);
+}
+
+.sql-page button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 255, 0, 0.5);
+    background: #91b991;
+    text-shadow: 0 0 5px #000000;
+}
+
+.sql-page button:active {
+    transform: translateY(0);
+}
+
+.sql-page .hint {
+    background: rgba(0, 255, 0, 0.1);
+    border-left: 5px solid #f5fff5;
+    border: 1px solid #00ff00;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+.sql-page .hint h3 {
+    margin-bottom: 15px;
+    color: #00ff00;
+    font-size: 1.3rem;
+}
+
+.sql-page .hint-content {
+    background: rgba(0, 255, 0, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #006600;
+    margin-top: 15px;
+}
+
+.sql-page .hint-toggle {
+    color: #b6c1b6;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 15px;
+    cursor: pointer;
+    background: rgba(0, 255, 0, 0.2);
+    padding: 8px 15px;
+    border: 1px solid #ccf1cc;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.sql-page .hint-toggle:hover {
+    background: rgba(0, 255, 0, 0.3);
+    box-shadow: 0 0 5px #c1d8c1;
+}
+
+.sql-page code {
+    background: #003300;
+    color: #9aa99a;
+    padding: 3px 8px;
+    border: 1px solid #a9c2a9;
+    border-radius: 4px;
+    font-family: monospace;
+    display: inline-block;
+    margin: 5px 0;
+}
+
+.sql-page .sql-code {
+    background: #000000;
+    color: #a8c7a8;
+    padding: 20px;
+    border: 2px solid #a5baa5;
+    border-radius: 8px;
+    font-family: monospace;
+    margin: 15px 0;
+    overflow-x: auto;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.sql-page .vulnerable {
+    color: #ff0000;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.sql-page .success {
+    color: #8e998e;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.sql-page .result-content {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.sql-page .tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #9cad9c;
+    flex-wrap: wrap;
+}
+
+.sql-page .tab {
+    padding: 12px 25px;
+    background: rgba(0, 255, 0, 0.1);
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid #bcc5bc;
+    margin-right: 5px;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-bottom: 5px;
+    color: #c0cbc0;
+}
+
+.sql-page .tab.active {
+    background: #c1ccc1;
+    color: #000000;
+}
+
+.sql-page .tab:hover:not(.active) {
+    background: rgba(0, 255, 0, 0.2);
+    box-shadow: 0 0 5px #b9c4b9;
+}
+
+.sql-page .code-block {
+    background: #000000;
+    color: #c6dac6;
+    padding: 20px;
+    border: 2px solid #a5b0a5;
+    border-radius: 8px;
+    margin: 15px 0;
+    overflow-x: auto;
+    font-family: monospace;
+    line-height: 1.5;
+}
+
+.sql-page .user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    border: 2px solid #94a794;
+}
+
+.sql-page .user-table th, .sql-page .user-table td {
+    border: 1px solid #d2edd2;
+    padding: 12px;
+    text-align: left;
+    background: #000000;
+    color: #e2ede2;
+}
+
+.sql-page .user-table th {
+    background: #cbe2cb;
+    color: #000000;
+    font-weight: bold;
+}
+
+.sql-page .user-table tr:nth-child(even) {
+    background: rgba(0, 255, 0, 0.1);
+}
+
+.sql-page .user-table tr:hover {
+    background: rgba(0, 255, 0, 0.2);
+}
+
+.sql-page .response {
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    background: rgba(0, 255, 0, 0.1);
+    border: 2px solid #b3c5b3;
+}
+
+.sql-page .flag {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #a5c2a5;
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 255, 0, 0.1);
+    border-radius: 8px;
+    border: 2px dashed #d9e6d9;
+    text-shadow: 0 0 10px #cedcce;
+}
+
+.sql-page .injection-explanation {
+    background: rgba(255, 255, 0, 0.1);
+    border-left: 5px solid #e6e6d9;
+    border: 1px solid #e2e2da;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    color: #a0a095;
+}
+
+.sql-page .injection-explanation h4 {
+    color: #c6c6b9;
+    margin-bottom: 10px;
+}
+
+.sql-page .prevention-card {
+    background: rgba(0, 255, 0, 0.05);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 255, 0, 0.1);
+    border: 1px solid #d0d9d0;
+}
+
+.sql-page .prevention-card h4 {
+    color: #cfdccf;
+    margin-bottom: 10px;
+}
+
+.sql-page .reset-btn {
+    background: linear-gradient(90deg, #330000 0%, #ff0000 100%);
+    color: #ffffff;
+    border: 2px solid #ff0000;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.sql-page .reset-btn:hover {
+    background: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .sql-page .content {
+        flex-direction: column;
+    }
+    
+    .sql-page .login-form {
+        border-right: none;
+        border-bottom: 2px dashed #9fa59f;
+    }
+    
+    .sql-page .tabs {
+        flex-direction: column;
+    }
+    
+    .sql-page .tab {
+        margin-bottom: 5px;
+        border-radius: 8px;
+    }
+}

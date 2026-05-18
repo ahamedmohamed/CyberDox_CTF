@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberDox CTF</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="hero">
+        <div class="binary-bg">
+            <!-- Repeating binary sequence to simulate the background -->
+            <p>100100000101111001010110001001011011001101110011000001001001001001001101000000001101111101111010101</p>
+            <p>100100000101111001010110001001011011001101110011000001001001001001001101000000001101111101111010101</p>
+            <p>100100000101111001010110001001011011001101110011000001001001001001001101000000001101111101111010101</p>
+            <p>100100000101111001010110001001011011001101110011000001001001001001001101000000001101111101111010101</p>
+            <p>100100000101111001010110001001011011001101110011000001001001001001001101000000001101111101111010101</p>
+            <p>100100000101111001010110001001011011001101110011000001001001001001001101000000001101111101111010101</p>
+            <p>100100000101111001010110001001011011001101110011000001001001001001001101000000001101111101111010101</p>
+            <p>100100000101111001010110001001011011001101110011000001001001001001001101000000001101111101111010101</p>
+        </div>
+        <div class="header-content">
+            <h1>CYBERDOX CTF</h1>
+            <p>Test your hacking skills in our capture the flag challenges</p>
+        </div>
+        <div class="glow-line"></div>
+    </header>
+
+    <main>
+        <section class="welcome-box">
+            <h2>Welcome, Bounty hunter!</h2>
+            <p>Below are the security challenges designed to test your ethical hacking skills</p>
+        </section>
+
+        <section class="challenges-section">
+            <h3 class="section-title">Available Challenges</h3>
+            <div class="challenges-grid">
+                <div class="challenge-card">
+                    <h4>SQL Injection</h4>
+                    <p>Exploit database vulnerabilities by manipulating SQL queries to access hidden information.</p>
+                    <button class="enter-btn" onclick="window.location.href='SQL.html'">Enter
+                        Challenge</button>
+                </div>
+                <div class="challenge-card">
+                    <h4>XSS</h4>
+                    <p>Inject malicious scripts into web pages viewed by other users to bypass access controls.</p>
+                    <button class="enter-btn" onclick="window.location.href='XSS.html'">Enter Challenge</button>
+                </div>
+                <div class="challenge-card">
+                    <h4>Path Traversal</h4>
+                    <p>Execute arbitrary commands on the host operating system through vulnerable applications.</p>
+                    <button class="enter-btn" onclick="window.location.href='path.html'">Enter
+                        Challenge</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

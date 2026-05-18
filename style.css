@@ -1,0 +1,209 @@
+:root {
+    --bg-color: #0b0d17; /* Very dark blue, almost black */
+    --header-bg: #1a1b33; /* Slightly lighter dark blue for header */
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent-blue: #0066cc; /* Bright blue for borders and Available Challenges */
+    --accent-glow: rgba(255, 255, 255, 0.8);
+    --cyan-glow: rgba(0, 255, 255, 0.4);
+    --card-bg: #05060b; /* Very dark for cards */
+    --border-color: #1a1d36;
+    
+    --font-mono: 'Courier Prime', Courier, monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 4rem 1rem 3rem 1rem;
+    background-color: var(--header-bg);
+    overflow: hidden;
+}
+
+.binary-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    opacity: 0.15; /* Subdued binary text */
+}
+
+.binary-bg p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: #4a5568;
+    text-align: left;
+    margin-left: -5%;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.header-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow);
+}
+
+.header-content p {
+    font-size: 1.2rem;
+    color: #e2e8f0;
+    letter-spacing: 1px;
+}
+
+.glow-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 10px 1px rgba(255, 255, 255, 0.8), 0 0 20px 2px rgba(0, 255, 255, 0.5);
+}
+
+main {
+    padding: 3rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.welcome-box {
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    background-color: transparent;
+    padding: 2.5rem;
+    border-radius: 6px;
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 4rem;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.05), inset 0 0 10px rgba(0, 255, 255, 0.05);
+}
+
+.welcome-box h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.welcome-box p {
+    color: #cbd5e1;
+    font-size: 1.1rem;
+}
+
+.challenges-section {
+    width: 100%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--accent-blue);
+    font-size: 1.6rem;
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+.challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.challenge-card {
+    background-color: var(--card-bg);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.challenge-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--accent-blue);
+    box-shadow: 0 2px 10px var(--accent-blue);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+.challenge-card:hover {
+    transform: translateY(-5px);
+}
+
+.challenge-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.challenge-card p {
+    color: #a0aec0;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+    font-size: 1rem;
+    min-height: 70px;
+}
+
+.enter-btn {
+    background: transparent;
+    border: 1px solid #4a5568;
+    color: #e2e8f0;
+    padding: 0.75rem 2rem;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.enter-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: #a0aec0;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+    .header-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .challenges-grid {
+        grid-template-columns: 1fr;
+    }
+}
